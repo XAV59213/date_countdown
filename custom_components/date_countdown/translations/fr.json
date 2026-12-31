@@ -23,7 +23,13 @@
           "start_date": "Date de début du travail (pour retraite)",
           "is_penible": "Travaux pénibles (réduit les années pour la médaille)",
           "career_type": "Type de carrière",
-          "gender": "Genre (accords des textes)"
+          "gender": "Genre (accords des textes)",
+          "sync_calendar": "Agenda cible (synchro Google Agenda…)",
+          "sync_days_before": "Jours d'avance"
+        },
+        "data_description": {
+          "sync_calendar": "Optionnel. La prochaine occurrence de cet événement est ajoutée dans cet agenda (journée entière). Seuls les agendas qui acceptent l'ajout d'événements sont proposés (Google Agenda, agenda local, CalDAV…).",
+          "sync_days_before": "0 = ajouter la prochaine occurrence dès maintenant ; N = l'ajouter seulement à partir de N jours avant."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Date de début du travail (pour retraite)",
           "is_penible": "Travaux pénibles (réduit les années pour la médaille)",
           "career_type": "Type de carrière",
-          "gender": "Genre (accords des textes)"
+          "gender": "Genre (accords des textes)",
+          "sync_calendar": "Agenda cible (synchro Google Agenda…)",
+          "sync_days_before": "Jours d'avance"
+        },
+        "data_description": {
+          "sync_calendar": "Optionnel. La prochaine occurrence de cet événement est ajoutée dans cet agenda (journée entière). Seuls les agendas qui acceptent l'ajout d'événements sont proposés (Google Agenda, agenda local, CalDAV…).",
+          "sync_days_before": "0 = ajouter la prochaine occurrence dès maintenant ; N = l'ajouter seulement à partir de N jours avant."
         }
       },
       "notifications": {

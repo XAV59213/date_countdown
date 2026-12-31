@@ -23,7 +23,13 @@
           "start_date": "Data începerii activității (pentru pensionare)",
           "is_penible": "Muncă în condiții grele (reduce anii necesari pentru medalie)",
           "career_type": "Tip de carieră",
-          "gender": "Gen (pentru acordul textelor)"
+          "gender": "Gen (pentru acordul textelor)",
+          "sync_calendar": "Calendar țintă (sincronizare cu Google Calendar…)",
+          "sync_days_before": "Zile în avans"
+        },
+        "data_description": {
+          "sync_calendar": "Opțional. Următoarea apariție a acestui eveniment este adăugată în acest calendar (toată ziua). Sunt afișate doar calendarele care permit crearea de evenimente (Google Calendar, calendar local, CalDAV…).",
+          "sync_days_before": "0 = adaugă imediat următoarea apariție; N = adaug-o doar începând cu N zile înainte."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data începerii activității (pentru pensionare)",
           "is_penible": "Muncă în condiții grele (reduce anii necesari pentru medalie)",
           "career_type": "Tip de carieră",
-          "gender": "Gen (pentru acordul textelor)"
+          "gender": "Gen (pentru acordul textelor)",
+          "sync_calendar": "Calendar țintă (sincronizare cu Google Calendar…)",
+          "sync_days_before": "Zile în avans"
+        },
+        "data_description": {
+          "sync_calendar": "Opțional. Următoarea apariție a acestui eveniment este adăugată în acest calendar (toată ziua). Sunt afișate doar calendarele care permit crearea de evenimente (Google Calendar, calendar local, CalDAV…).",
+          "sync_days_before": "0 = adaugă imediat următoarea apariție; N = adaug-o doar începând cu N zile înainte."
         }
       },
       "notifications": {

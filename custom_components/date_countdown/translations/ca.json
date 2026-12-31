@@ -23,7 +23,13 @@
           "start_date": "Data d'inici laboral (per a la jubilació)",
           "is_penible": "Treball penós (redueix els anys necessaris per a la medalla)",
           "career_type": "Tipus de carrera",
-          "gender": "Gènere (concordança dels textos)"
+          "gender": "Gènere (concordança dels textos)",
+          "sync_calendar": "Calendari de destinació (sincronització amb Google Calendar…)",
+          "sync_days_before": "Dies d'antelació"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. La propera ocurrència d'aquest esdeveniment s'afegeix a aquest calendari (tot el dia). Només es mostren els calendaris que permeten crear esdeveniments (Google Calendar, calendari local, CalDAV…).",
+          "sync_days_before": "0 = afegeix la propera ocurrència ara mateix; N = afegeix-la només a partir de N dies abans."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data d'inici laboral (per a la jubilació)",
           "is_penible": "Treball penós (redueix els anys necessaris per a la medalla)",
           "career_type": "Tipus de carrera",
-          "gender": "Gènere (concordança dels textos)"
+          "gender": "Gènere (concordança dels textos)",
+          "sync_calendar": "Calendari de destinació (sincronització amb Google Calendar…)",
+          "sync_days_before": "Dies d'antelació"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. La propera ocurrència d'aquest esdeveniment s'afegeix a aquest calendari (tot el dia). Només es mostren els calendaris que permeten crear esdeveniments (Google Calendar, calendari local, CalDAV…).",
+          "sync_days_before": "0 = afegeix la propera ocurrència ara mateix; N = afegeix-la només a partir de N dies abans."
         }
       },
       "notifications": {

@@ -23,7 +23,13 @@
           "start_date": "Data di inizio lavoro (per pensionamento)",
           "is_penible": "Lavoro usurante (riduce gli anni richiesti per la medaglia)",
           "career_type": "Tipo di carriera",
-          "gender": "Genere (concordanza dei testi)"
+          "gender": "Genere (concordanza dei testi)",
+          "sync_calendar": "Calendario di destinazione (sincronizzazione Google Calendar…)",
+          "sync_days_before": "Giorni di anticipo"
+        },
+        "data_description": {
+          "sync_calendar": "Facoltativo. La prossima occorrenza di questo evento viene aggiunta a questo calendario (tutto il giorno). Sono proposti solo i calendari che consentono di creare eventi (Google Calendar, calendario locale, CalDAV…).",
+          "sync_days_before": "0 = aggiungi subito la prossima occorrenza; N = aggiungila solo a partire da N giorni prima."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data di inizio lavoro (per pensionamento)",
           "is_penible": "Lavoro usurante (riduce gli anni richiesti per la medaglia)",
           "career_type": "Tipo di carriera",
-          "gender": "Genere (concordanza dei testi)"
+          "gender": "Genere (concordanza dei testi)",
+          "sync_calendar": "Calendario di destinazione (sincronizzazione Google Calendar…)",
+          "sync_days_before": "Giorni di anticipo"
+        },
+        "data_description": {
+          "sync_calendar": "Facoltativo. La prossima occorrenza di questo evento viene aggiunta a questo calendario (tutto il giorno). Sono proposti solo i calendari che consentono di creare eventi (Google Calendar, calendario locale, CalDAV…).",
+          "sync_days_before": "0 = aggiungi subito la prossima occorrenza; N = aggiungila solo a partire da N giorni prima."
         }
       },
       "notifications": {

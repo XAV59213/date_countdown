@@ -23,7 +23,13 @@
           "start_date": "Arbeitsbeginn (für den Ruhestand)",
           "is_penible": "Schwere Arbeit (verringert die für die Medaille erforderlichen Jahre)",
           "career_type": "Laufbahntyp",
-          "gender": "Geschlecht (für die Textanpassung)"
+          "gender": "Geschlecht (für die Textanpassung)",
+          "sync_calendar": "Zielkalender (Synchronisierung mit Google Kalender…)",
+          "sync_days_before": "Tage im Voraus"
+        },
+        "data_description": {
+          "sync_calendar": "Optional. Das nächste Vorkommen dieses Ereignisses wird in diesen Kalender eingetragen (ganztägig). Es werden nur Kalender angeboten, die Ereignisse anlegen können (Google Kalender, lokaler Kalender, CalDAV…).",
+          "sync_days_before": "0 = nächstes Vorkommen sofort eintragen; N = erst ab N Tagen vorher eintragen."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Arbeitsbeginn (für den Ruhestand)",
           "is_penible": "Schwere Arbeit (verringert die für die Medaille erforderlichen Jahre)",
           "career_type": "Laufbahntyp",
-          "gender": "Geschlecht (für die Textanpassung)"
+          "gender": "Geschlecht (für die Textanpassung)",
+          "sync_calendar": "Zielkalender (Synchronisierung mit Google Kalender…)",
+          "sync_days_before": "Tage im Voraus"
+        },
+        "data_description": {
+          "sync_calendar": "Optional. Das nächste Vorkommen dieses Ereignisses wird in diesen Kalender eingetragen (ganztägig). Es werden nur Kalender angeboten, die Ereignisse anlegen können (Google Kalender, lokaler Kalender, CalDAV…).",
+          "sync_days_before": "0 = nächstes Vorkommen sofort eintragen; N = erst ab N Tagen vorher eintragen."
         }
       },
       "notifications": {

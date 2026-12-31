@@ -23,7 +23,13 @@
           "start_date": "Startdato for arbeid (for pensjon)",
           "is_penible": "Tungt arbeid (reduserer antall år som kreves for medaljen)",
           "career_type": "Karrieretype",
-          "gender": "Kjønn (for tekstbøying)"
+          "gender": "Kjønn (for tekstbøying)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dager i forveien"
+        },
+        "data_description": {
+          "sync_calendar": "Valgfritt. Neste gang hendelsen inntreffer, legges den til i denne kalenderen (hele dagen). Bare kalendere som kan opprette hendelser, vises (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = legg til neste gang med en gang; N = legg den bare til fra N dager før."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Startdato for arbeid (for pensjon)",
           "is_penible": "Tungt arbeid (reduserer antall år som kreves for medaljen)",
           "career_type": "Karrieretype",
-          "gender": "Kjønn (for tekstbøying)"
+          "gender": "Kjønn (for tekstbøying)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dager i forveien"
+        },
+        "data_description": {
+          "sync_calendar": "Valgfritt. Neste gang hendelsen inntreffer, legges den til i denne kalenderen (hele dagen). Bare kalendere som kan opprette hendelser, vises (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = legg til neste gang med en gang; N = legg den bare til fra N dager før."
         }
       },
       "notifications": {

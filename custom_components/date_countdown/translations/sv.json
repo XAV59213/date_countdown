@@ -23,7 +23,13 @@
           "start_date": "Startdatum för arbetet (för pension)",
           "is_penible": "Tungt arbete (minskar antalet år som krävs för medaljen)",
           "career_type": "Karriärtyp",
-          "gender": "Kön (för textböjning)"
+          "gender": "Kön (för textböjning)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dagar i förväg"
+        },
+        "data_description": {
+          "sync_calendar": "Valfritt. Nästa gång händelsen inträffar läggs den till i den här kalendern (heldag). Endast kalendrar som kan skapa händelser visas (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = lägg till nästa tillfälle direkt; N = lägg bara till det från N dagar innan."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Startdatum för arbetet (för pension)",
           "is_penible": "Tungt arbete (minskar antalet år som krävs för medaljen)",
           "career_type": "Karriärtyp",
-          "gender": "Kön (för textböjning)"
+          "gender": "Kön (för textböjning)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dagar i förväg"
+        },
+        "data_description": {
+          "sync_calendar": "Valfritt. Nästa gång händelsen inträffar läggs den till i den här kalendern (heldag). Endast kalendrar som kan skapa händelser visas (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = lägg till nästa tillfälle direkt; N = lägg bara till det från N dagar innan."
         }
       },
       "notifications": {

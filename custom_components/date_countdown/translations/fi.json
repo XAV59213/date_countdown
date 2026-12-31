@@ -23,7 +23,13 @@
           "start_date": "Työuran alkamispäivä (eläkkeelle siirtymistä varten)",
           "is_penible": "Raskas työ (vähentää mitaliin vaadittavia vuosia)",
           "career_type": "Uratyyppi",
-          "gender": "Sukupuoli (tekstien taivutusta varten)"
+          "gender": "Sukupuoli (tekstien taivutusta varten)",
+          "sync_calendar": "Kohdekalenteri (synkronointi Google-kalenteriin…)",
+          "sync_days_before": "Päiviä etukäteen"
+        },
+        "data_description": {
+          "sync_calendar": "Valinnainen. Tämän tapahtuman seuraava kerta lisätään tähän kalenteriin (koko päivä). Näytetään vain kalenterit, joihin voi luoda tapahtumia (Google-kalenteri, paikallinen kalenteri, CalDAV…).",
+          "sync_days_before": "0 = lisää seuraava kerta heti; N = lisää se vasta N päivää ennen."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Työuran alkamispäivä (eläkkeelle siirtymistä varten)",
           "is_penible": "Raskas työ (vähentää mitaliin vaadittavia vuosia)",
           "career_type": "Uratyyppi",
-          "gender": "Sukupuoli (tekstien taivutusta varten)"
+          "gender": "Sukupuoli (tekstien taivutusta varten)",
+          "sync_calendar": "Kohdekalenteri (synkronointi Google-kalenteriin…)",
+          "sync_days_before": "Päiviä etukäteen"
+        },
+        "data_description": {
+          "sync_calendar": "Valinnainen. Tämän tapahtuman seuraava kerta lisätään tähän kalenteriin (koko päivä). Näytetään vain kalenterit, joihin voi luoda tapahtumia (Google-kalenteri, paikallinen kalenteri, CalDAV…).",
+          "sync_days_before": "0 = lisää seuraava kerta heti; N = lisää se vasta N päivää ennen."
         }
       },
       "notifications": {

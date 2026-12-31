@@ -136,3 +136,12 @@ NOTIFY_STORAGE_KEY = f"{DOMAIN}.notifications"
 NOTIFY_STORAGE_VERSION = 1
 
 SERVICE_SEND_TEST_NOTIFICATION = "send_test_notification"
+
+# Synchro agenda (option par événement) : agenda cible + jours d'avance
+CONF_SYNC_CALENDAR = "sync_calendar"
+CONF_SYNC_DAYS_BEFORE = "sync_days_before"
+DEFAULT_SYNC_DAYS_BEFORE = 0
+MAX_SYNC_DAYS_BEFORE = 365
+
+CALENDAR_SYNC_STORAGE_KEY = f"{DOMAIN}.calendar_sync"
+CALENDAR_SYNC_STORAGE_VERSION = 1
