@@ -49,6 +49,7 @@ Fully configurable through the graphical interface, no YAML required. Sensors ar
 - 🎨 Dynamic icons depending on the type
 - 🌍 Configuration interface translated into 22 languages (see [Languages](#-languages))
 - 🔔 Ready for Lovelace, automations, TTS, notifications
+- 📆 Optional calendar sync: the next occurrence of an event can be added to Google Calendar (or a Local Calendar, CalDAV…)
 
 ---
 
@@ -435,6 +436,29 @@ The test immediately sends a message (prefixed with “🧪 Test – ”) to the
 
 ---
 
+## 📆 Calendar sync (Google…)
+
+For each event, you can choose **a target calendar**: Google Calendar, Local Calendar, CalDAV… any Home Assistant calendar that accepts new events. The integration then adds **the next occurrence** to it as an all-day event.
+
+**Setup:**
+- when creating an event: *Add integration → Souvenirs et Célébrations*, at the bottom of the details form;
+- later: *⋮ > Options → Edit an event*.
+
+| Option | Key | Default | Description |
+|---|---|---|---|
+| Target calendar | `sync_calendar` | — | Calendar to add the event to (e.g. `calendar.family`). Empty = no sync |
+| Days in advance | `sync_days_before` | `0` | `0` = add the next occurrence right away; `N` = add it only from N days before |
+
+**How it works:**
+- the event is created with the `calendar.create_event` action; the title is the same as in the integration's calendar (name, type, age or years, wedding anniversary name…), and the description says "Added by Souvenirs et Célébrations" (in the Home Assistant language);
+- for a memorial with a date of death, the next anniversary of the death is also added;
+- for a retirement, the retirement date is added if it has not passed;
+- **no duplicates**: each added occurrence is remembered (`.storage/date_countdown.calendar_sync`). The next one is added only after the day has passed, during the daily check (00:05) or at startup;
+- if the calendar is not found or is unavailable, or if adding the event fails, a warning is written to the logs and the integration retries later without blocking anything else;
+- events that have already been added are neither deleted nor modified if you change or remove the target calendar.
+
+---
+
 ## 🔔 Automation example
 
 ```yaml
@@ -529,6 +553,7 @@ python3 scripts/check_translations.py
 | `config_flow.py`                       | UI configuration flow                           |
 | `sensor.py`                            | Creation and update of sensors                  |
 | `calendar.py`                          | Calendar of occurrences (50 years)              |
+| `calendar_sync.py`                     | Calendar sync (Google Calendar, Local Calendar…) |
 | `binary_sensor.py`                     | “Today (big day)” entity                        |
 | `entity.py`                            | One device per event                            |
 | `diagnostics.py`                       | Diagnostics (personal data redacted)            |

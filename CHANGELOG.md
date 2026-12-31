@@ -1,10 +1,11 @@
 # Changelog
 
-## Non publié
+## 1.2.25 — 2026-12-31
 
 ### Ajouté
 - 📆 **Synchro agenda (Google…)** : option par événement, à la création ou dans *Options → Modifier un événement*. On choisit un **agenda cible** parmi les agendas qui acceptent l’ajout d’événements (Google Agenda, agenda local, CalDAV…) et, si on veut, un nombre de **jours d’avance** (0 = dès maintenant). La prochaine occurrence est ajoutée en journée entière via `calendar.create_event`, avec le titre du calendrier de l’intégration et la description « Ajouté par Souvenirs et Célébrations ». Les mémoriaux ajoutent aussi le prochain anniversaire du décès. Anti-doublon persistant (`.storage/date_countdown.calendar_sync`), vérification au démarrage et chaque jour à 00:05. Agenda indisponible ou échec : avertissement dans les logs, nouvel essai plus tard.
 - Traductions des nouveaux champs dans les 22 langues.
+- 🌍 **README en anglais** : traduction complète du README dans [README.en.md](README.en.md), liée depuis le README français.
 - Tests : `tests/test_synchro_agenda.py`.
 
 ## 1.2.24 — 2026-11-20
