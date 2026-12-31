@@ -17,6 +17,7 @@ from homeassistant.helpers.selector import (
     BooleanSelector,
     EntitySelector,
     EntitySelectorConfig,
+    EntityFilterSelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -27,6 +28,10 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
+    CONF_SYNC_CALENDAR,
+    CONF_SYNC_DAYS_BEFORE,
+    DEFAULT_SYNC_DAYS_BEFORE,
+    MAX_SYNC_DAYS_BEFORE,
     CONF_NOTIFICATIONS,
     CONF_NOTIFY_DEATH,
     CONF_NOTIFY_ENABLED,
@@ -61,6 +66,49 @@ def _type_schema(default: str | None = None) -> vol.Schema:
 def _gender_field(schema: dict, event_type: str, default: str = GENDER_UNSPECIFIED) -> None:
     if event_type in GENDERED_TYPES:
         schema[vol.Optional("gender", default=normalize_gender(default))] = _select(GENDERS, "gender")
+
+
+def _sync_fields(schema: dict, event: dict | None = None) -> None:
+    """Champs optionnels de synchro agenda (agenda cible + jours d'avance)."""
+    event = event or {}
+    target = event.get(CONF_SYNC_CALENDAR)
+    key = (
+        vol.Optional(CONF_SYNC_CALENDAR, description={"suggested_value": target})
+        if target
+        else vol.Optional(CONF_SYNC_CALENDAR)
+    )
+    schema[key] = EntitySelector(
+        EntitySelectorConfig(
+            domain="calendar",
+            filter=EntityFilterSelectorConfig(
+                domain="calendar",
+                supported_features=["calendar.CalendarEntityFeature.CREATE_EVENT"],
+            ),
+        )
+    )
+    try:
+        days = int(float(event.get(CONF_SYNC_DAYS_BEFORE, DEFAULT_SYNC_DAYS_BEFORE) or 0))
+    except (TypeError, ValueError):
+        days = DEFAULT_SYNC_DAYS_BEFORE
+    schema[vol.Optional(CONF_SYNC_DAYS_BEFORE, default=max(0, days))] = NumberSelector(
+        NumberSelectorConfig(min=0, max=MAX_SYNC_DAYS_BEFORE, step=1, mode=NumberSelectorMode.BOX)
+    )
+
+
+def _apply_sync(event_data: dict, user_input: dict) -> None:
+    """Reporte les champs de synchro agenda saisis (absents = synchro désactivée)."""
+    target = user_input.get(CONF_SYNC_CALENDAR)
+    if isinstance(target, list):
+        target = target[0] if target else None
+    if target:
+        event_data[CONF_SYNC_CALENDAR] = str(target)
+        try:
+            days = int(float(user_input.get(CONF_SYNC_DAYS_BEFORE, 0) or 0))
+        except (TypeError, ValueError):
+            days = 0
+        days = max(0, min(days, MAX_SYNC_DAYS_BEFORE))
+        if days:
+            event_data[CONF_SYNC_DAYS_BEFORE] = days
 
 OPTIONS_ACTIONS = ["edit", "notifications"]
 
@@ -180,6 +228,7 @@ class DateCountdownConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     initial_events[0]["date"] = user_input["date"]
                 else:
                     initial_events[0]["date"] = user_input["date"]
+                _apply_sync(initial_events[0], user_input)
                 _LOGGER.debug("Prepared initial_events: %s", initial_events)
                 try:
                     result = self.async_create_entry(
@@ -212,6 +261,7 @@ class DateCountdownConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 schema[vol.Optional("death_date")] = str
 
         _gender_field(schema, self._event_type)
+        _sync_fields(schema)
         _LOGGER.info("Showing form for step 'event_details' with event_type: %s", self._event_type)
         return self.async_show_form(
             step_id="event_details",
@@ -489,6 +539,7 @@ class DateCountdownOptionsFlow(config_entries.OptionsFlow):
                     event_data["date"] = user_input["date"]
                 else:
                     event_data["date"] = user_input["date"]
+                _apply_sync(event_data, user_input)
                 self.events[event_index] = event_data
                 _LOGGER.info("Updated events list: %s", self.events)
                 try:
@@ -525,6 +576,7 @@ class DateCountdownOptionsFlow(config_entries.OptionsFlow):
                 schema[vol.Optional("death_date", default=event.get("death_date", ""))] = str
 
         _gender_field(schema, self._event_type, event.get("gender", GENDER_UNSPECIFIED))
+        _sync_fields(schema, event)
         _LOGGER.info("Showing form for step 'edit_event' with event_type: %s", self._event_type)
         return self.async_show_form(
             step_id="edit_event",

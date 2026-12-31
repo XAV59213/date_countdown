@@ -23,7 +23,13 @@
           "start_date": "İşe başlama tarihi (emeklilik için)",
           "is_penible": "Ağır iş (madalya için gereken yıl sayısını azaltır)",
           "career_type": "Kariyer türü",
-          "gender": "Cinsiyet (metin uyumu için)"
+          "gender": "Cinsiyet (metin uyumu için)",
+          "sync_calendar": "Hedef takvim (Google Takvim eşitlemesi…)",
+          "sync_days_before": "Kaç gün önceden"
+        },
+        "data_description": {
+          "sync_calendar": "İsteğe bağlı. Bu etkinliğin bir sonraki tekrarı bu takvime eklenir (tüm gün). Yalnızca etkinlik oluşturabilen takvimler listelenir (Google Takvim, yerel takvim, CalDAV…).",
+          "sync_days_before": "0 = bir sonraki tekrarı hemen ekle; N = yalnızca N gün öncesinden itibaren ekle."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "İşe başlama tarihi (emeklilik için)",
           "is_penible": "Ağır iş (madalya için gereken yıl sayısını azaltır)",
           "career_type": "Kariyer türü",
-          "gender": "Cinsiyet (metin uyumu için)"
+          "gender": "Cinsiyet (metin uyumu için)",
+          "sync_calendar": "Hedef takvim (Google Takvim eşitlemesi…)",
+          "sync_days_before": "Kaç gün önceden"
+        },
+        "data_description": {
+          "sync_calendar": "İsteğe bağlı. Bu etkinliğin bir sonraki tekrarı bu takvime eklenir (tüm gün). Yalnızca etkinlik oluşturabilen takvimler listelenir (Google Takvim, yerel takvim, CalDAV…).",
+          "sync_days_before": "0 = bir sonraki tekrarı hemen ekle; N = yalnızca N gün öncesinden itibaren ekle."
         }
       },
       "notifications": {

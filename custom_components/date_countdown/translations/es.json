@@ -23,7 +23,13 @@
           "start_date": "Fecha de inicio laboral (para jubilación)",
           "is_penible": "Trabajo penoso (reduce los años necesarios para la medalla)",
           "career_type": "Tipo de carrera",
-          "gender": "Género (concordancia de los textos)"
+          "gender": "Género (concordancia de los textos)",
+          "sync_calendar": "Calendario de destino (sincronización con Google Calendar…)",
+          "sync_days_before": "Días de antelación"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. La próxima ocurrencia de este evento se añade a este calendario (todo el día). Solo se muestran los calendarios que permiten crear eventos (Google Calendar, calendario local, CalDAV…).",
+          "sync_days_before": "0 = añadir la próxima ocurrencia ahora mismo; N = añadirla solo a partir de N días antes."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Fecha de inicio laboral (para jubilación)",
           "is_penible": "Trabajo penoso (reduce los años necesarios para la medalla)",
           "career_type": "Tipo de carrera",
-          "gender": "Género (concordancia de los textos)"
+          "gender": "Género (concordancia de los textos)",
+          "sync_calendar": "Calendario de destino (sincronización con Google Calendar…)",
+          "sync_days_before": "Días de antelación"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. La próxima ocurrencia de este evento se añade a este calendario (todo el día). Solo se muestran los calendarios que permiten crear eventos (Google Calendar, calendario local, CalDAV…).",
+          "sync_days_before": "0 = añadir la próxima ocurrencia ahora mismo; N = añadirla solo a partir de N días antes."
         }
       },
       "notifications": {

@@ -23,7 +23,13 @@
           "start_date": "Work start date (for retirement)",
           "is_penible": "Arduous work (reduces the years required for the medal)",
           "career_type": "Career type",
-          "gender": "Gender (for text agreement)"
+          "gender": "Gender (for text agreement)",
+          "sync_calendar": "Target calendar (Google Calendar sync…)",
+          "sync_days_before": "Days in advance"
+        },
+        "data_description": {
+          "sync_calendar": "Optional. The next occurrence of this event is added to this calendar (all-day). Only calendars that can create events are listed (Google Calendar, Local Calendar, CalDAV…).",
+          "sync_days_before": "0 = add the next occurrence right away; N = add it only from N days before."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Work start date (for retirement)",
           "is_penible": "Arduous work (reduces the years required for the medal)",
           "career_type": "Career type",
-          "gender": "Gender (for text agreement)"
+          "gender": "Gender (for text agreement)",
+          "sync_calendar": "Target calendar (Google Calendar sync…)",
+          "sync_days_before": "Days in advance"
+        },
+        "data_description": {
+          "sync_calendar": "Optional. The next occurrence of this event is added to this calendar (all-day). Only calendars that can create events are listed (Google Calendar, Local Calendar, CalDAV…).",
+          "sync_days_before": "0 = add the next occurrence right away; N = add it only from N days before."
         }
       },
       "notifications": {

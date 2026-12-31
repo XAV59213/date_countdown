@@ -23,7 +23,13 @@
           "start_date": "Startdato for arbejde (for pension)",
           "is_penible": "Hårdt arbejde (reducerer antallet af år, der kræves til medaljen)",
           "career_type": "Karrieretype",
-          "gender": "Køn (til bøjning af tekster)"
+          "gender": "Køn (til bøjning af tekster)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dage i forvejen"
+        },
+        "data_description": {
+          "sync_calendar": "Valgfrit. Næste gang begivenheden finder sted, tilføjes den til denne kalender (hele dagen). Kun kalendere, der kan oprette begivenheder, vises (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = tilføj næste gang med det samme; N = tilføj den først fra N dage før."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Startdato for arbejde (for pension)",
           "is_penible": "Hårdt arbejde (reducerer antallet af år, der kræves til medaljen)",
           "career_type": "Karrieretype",
-          "gender": "Køn (til bøjning af tekster)"
+          "gender": "Køn (til bøjning af tekster)",
+          "sync_calendar": "Målkalender (synkronisering med Google Kalender…)",
+          "sync_days_before": "Dage i forvejen"
+        },
+        "data_description": {
+          "sync_calendar": "Valgfrit. Næste gang begivenheden finder sted, tilføjes den til denne kalender (hele dagen). Kun kalendere, der kan oprette begivenheder, vises (Google Kalender, lokal kalender, CalDAV…).",
+          "sync_days_before": "0 = tilføj næste gang med det samme; N = tilføj den først fra N dage før."
         }
       },
       "notifications": {

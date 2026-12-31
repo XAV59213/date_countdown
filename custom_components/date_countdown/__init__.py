@@ -21,6 +21,7 @@ from .entity import (
 )
 from .frontend import JSModuleRegistration
 from .i18n import GENDER_UNSPECIFIED
+from .calendar_sync import DATA_SYNCERS, CalendarSyncManager, async_get_sync_store
 from .notifications import DATA_NOTIFIERS, NotificationManager, async_get_store
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -128,6 +129,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await manager.async_start()
     entry.async_on_unload(manager.async_stop)
 
+    # Synchro agenda (Google Agenda, agenda local, CalDAV…) si un agenda cible est choisi
+    syncer = CalendarSyncManager(hass, entry, await async_get_sync_store(hass))
+    domain_data.setdefault(DATA_SYNCERS, {})[entry.entry_id] = syncer
+    await syncer.async_start()
+    entry.async_on_unload(syncer.async_stop)
+
     entry.async_on_unload(entry.add_update_listener(async_update_entry))
     return True
 
@@ -195,4 +202,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
         hass.data.get(DOMAIN, {}).get(DATA_NOTIFIERS, {}).pop(entry.entry_id, None)
+        hass.data.get(DOMAIN, {}).get(DATA_SYNCERS, {}).pop(entry.entry_id, None)
     return unloaded

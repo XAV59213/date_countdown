@@ -23,7 +23,13 @@
           "start_date": "Data de início de atividade (para reforma)",
           "is_penible": "Trabalho penoso (reduz os anos necessários para a medalha)",
           "career_type": "Tipo de carreira",
-          "gender": "Género (concordância dos textos)"
+          "gender": "Género (concordância dos textos)",
+          "sync_calendar": "Calendário de destino (sincronização com o Google Agenda…)",
+          "sync_days_before": "Dias de antecedência"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. A próxima ocorrência deste evento é adicionada a este calendário (dia inteiro). Só são apresentados os calendários que permitem criar eventos (Google Agenda, calendário local, CalDAV…).",
+          "sync_days_before": "0 = adicionar já a próxima ocorrência; N = adicioná-la apenas a partir de N dias antes."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data de início de atividade (para reforma)",
           "is_penible": "Trabalho penoso (reduz os anos necessários para a medalha)",
           "career_type": "Tipo de carreira",
-          "gender": "Género (concordância dos textos)"
+          "gender": "Género (concordância dos textos)",
+          "sync_calendar": "Calendário de destino (sincronização com o Google Agenda…)",
+          "sync_days_before": "Dias de antecedência"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. A próxima ocorrência deste evento é adicionada a este calendário (dia inteiro). Só são apresentados os calendários que permitem criar eventos (Google Agenda, calendário local, CalDAV…).",
+          "sync_days_before": "0 = adicionar já a próxima ocorrência; N = adicioná-la apenas a partir de N dias antes."
         }
       },
       "notifications": {

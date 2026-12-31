@@ -23,7 +23,13 @@
           "start_date": "Data rozpoczęcia pracy (dla emerytury)",
           "is_penible": "Praca w szczególnych warunkach (zmniejsza liczbę lat wymaganych do medalu)",
           "career_type": "Typ kariery",
-          "gender": "Płeć (do odmiany tekstów)"
+          "gender": "Płeć (do odmiany tekstów)",
+          "sync_calendar": "Kalendarz docelowy (synchronizacja z Kalendarzem Google…)",
+          "sync_days_before": "Dni wyprzedzenia"
+        },
+        "data_description": {
+          "sync_calendar": "Opcjonalnie. Najbliższe wystąpienie tego wydarzenia zostanie dodane do tego kalendarza (całodniowe). Wyświetlane są tylko kalendarze umożliwiające tworzenie wydarzeń (Kalendarz Google, kalendarz lokalny, CalDAV…).",
+          "sync_days_before": "0 = dodaj najbliższe wystąpienie od razu; N = dodaj je dopiero od N dni przed."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data rozpoczęcia pracy (dla emerytury)",
           "is_penible": "Praca w szczególnych warunkach (zmniejsza liczbę lat wymaganych do medalu)",
           "career_type": "Typ kariery",
-          "gender": "Płeć (do odmiany tekstów)"
+          "gender": "Płeć (do odmiany tekstów)",
+          "sync_calendar": "Kalendarz docelowy (synchronizacja z Kalendarzem Google…)",
+          "sync_days_before": "Dni wyprzedzenia"
+        },
+        "data_description": {
+          "sync_calendar": "Opcjonalnie. Najbliższe wystąpienie tego wydarzenia zostanie dodane do tego kalendarza (całodniowe). Wyświetlane są tylko kalendarze umożliwiające tworzenie wydarzeń (Kalendarz Google, kalendarz lokalny, CalDAV…).",
+          "sync_days_before": "0 = dodaj najbliższe wystąpienie od razu; N = dodaj je dopiero od N dni przed."
         }
       },
       "notifications": {

@@ -23,7 +23,13 @@
           "start_date": "Begindatum van het werk (voor pensioen)",
           "is_penible": "Zwaar werk (vermindert het aantal jaren dat nodig is voor de medaille)",
           "career_type": "Loopbaantype",
-          "gender": "Geslacht (voor de tekstvorm)"
+          "gender": "Geslacht (voor de tekstvorm)",
+          "sync_calendar": "Doelagenda (synchronisatie met Google Agenda…)",
+          "sync_days_before": "Dagen van tevoren"
+        },
+        "data_description": {
+          "sync_calendar": "Optioneel. De volgende keer dat deze gebeurtenis plaatsvindt, wordt aan deze agenda toegevoegd (hele dag). Alleen agenda's waarin gebeurtenissen kunnen worden aangemaakt, worden getoond (Google Agenda, lokale agenda, CalDAV…).",
+          "sync_days_before": "0 = de volgende keer meteen toevoegen; N = pas vanaf N dagen van tevoren toevoegen."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Begindatum van het werk (voor pensioen)",
           "is_penible": "Zwaar werk (vermindert het aantal jaren dat nodig is voor de medaille)",
           "career_type": "Loopbaantype",
-          "gender": "Geslacht (voor de tekstvorm)"
+          "gender": "Geslacht (voor de tekstvorm)",
+          "sync_calendar": "Doelagenda (synchronisatie met Google Agenda…)",
+          "sync_days_before": "Dagen van tevoren"
+        },
+        "data_description": {
+          "sync_calendar": "Optioneel. De volgende keer dat deze gebeurtenis plaatsvindt, wordt aan deze agenda toegevoegd (hele dag). Alleen agenda's waarin gebeurtenissen kunnen worden aangemaakt, worden getoond (Google Agenda, lokale agenda, CalDAV…).",
+          "sync_days_before": "0 = de volgende keer meteen toevoegen; N = pas vanaf N dagen van tevoren toevoegen."
         }
       },
       "notifications": {

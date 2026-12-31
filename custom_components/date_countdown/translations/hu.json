@@ -23,7 +23,13 @@
           "start_date": "Munkakezdés dátuma (nyugdíjazáshoz)",
           "is_penible": "Nehéz fizikai munka (csökkenti az érmhez szükséges évek számát)",
           "career_type": "Pályafutás típusa",
-          "gender": "Nem (a szövegek egyeztetéséhez)"
+          "gender": "Nem (a szövegek egyeztetéséhez)",
+          "sync_calendar": "Célnaptár (szinkronizálás a Google Naptárral…)",
+          "sync_days_before": "Napokkal előre"
+        },
+        "data_description": {
+          "sync_calendar": "Nem kötelező. Az esemény következő alkalma bekerül ebbe a naptárba (egész napos). Csak azok a naptárak jelennek meg, amelyekbe lehet eseményt létrehozni (Google Naptár, helyi naptár, CalDAV…).",
+          "sync_days_before": "0 = a következő alkalom azonnali hozzáadása; N = csak N nappal előtte kerül hozzáadásra."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Munkakezdés dátuma (nyugdíjazáshoz)",
           "is_penible": "Nehéz fizikai munka (csökkenti az érmhez szükséges évek számát)",
           "career_type": "Pályafutás típusa",
-          "gender": "Nem (a szövegek egyeztetéséhez)"
+          "gender": "Nem (a szövegek egyeztetéséhez)",
+          "sync_calendar": "Célnaptár (szinkronizálás a Google Naptárral…)",
+          "sync_days_before": "Napokkal előre"
+        },
+        "data_description": {
+          "sync_calendar": "Nem kötelező. Az esemény következő alkalma bekerül ebbe a naptárba (egész napos). Csak azok a naptárak jelennek meg, amelyekbe lehet eseményt létrehozni (Google Naptár, helyi naptár, CalDAV…).",
+          "sync_days_before": "0 = a következő alkalom azonnali hozzáadása; N = csak N nappal előtte kerül hozzáadásra."
         }
       },
       "notifications": {

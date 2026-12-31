@@ -47,6 +47,7 @@ Entièrement configurable via l’interface graphique, aucun YAML requis. Les ca
 - 🎨 Icônes dynamiques selon le type
 - 🌍 Interface de configuration traduite en 22 langues (voir [Langues](#-langues))
 - 🔔 Prêt pour Lovelace, automatisations, TTS, notifications
+- 📆 Synchro agenda optionnelle : la prochaine occurrence d’un événement peut être ajoutée dans Google Agenda (ou un agenda local, CalDAV…)
 
 ---
 
@@ -433,6 +434,29 @@ Le test envoie immédiatement un message (préfixé « 🧪 Test – ») aux cib
 
 ---
 
+## 📆 Synchro agenda (Google…)
+
+Pour chaque événement, vous pouvez choisir **un agenda cible** : Google Agenda, agenda local, CalDAV… n’importe quel agenda de Home Assistant qui accepte l’ajout d’événements. L’intégration y ajoute alors **la prochaine occurrence**, en journée entière.
+
+**Réglage :**
+- à la création : *Ajouter une intégration → Souvenirs et Célébrations*, en bas du formulaire des détails ;
+- ensuite : *⋮ > Options → Modifier un événement*.
+
+| Option | Clé | Défaut | Description |
+|---|---|---|---|
+| Agenda cible | `sync_calendar` | — | Agenda où ajouter l’événement (ex. `calendar.famille`). Vide = pas de synchro |
+| Jours d’avance | `sync_days_before` | `0` | `0` = ajouter la prochaine occurrence dès maintenant ; `N` = l’ajouter seulement à partir de N jours avant |
+
+**Fonctionnement :**
+- l’événement est créé avec l’action `calendar.create_event` ; le titre reprend celui du calendrier de l’intégration (nom, type, âge ou années, noces…), et la description indique « Ajouté par Souvenirs et Célébrations » (dans la langue de Home Assistant) ;
+- pour un mémorial avec date de décès, le prochain anniversaire du décès est aussi ajouté ;
+- pour une retraite, la date de retraite est ajoutée si elle n’est pas passée ;
+- **pas de doublon** : chaque occurrence ajoutée est mémorisée (`.storage/date_countdown.calendar_sync`). La suivante n’est ajoutée qu’une fois le jour passé, lors de la vérification quotidienne (00:05) ou au démarrage ;
+- si l’agenda est introuvable, indisponible ou si l’ajout échoue, un avertissement est écrit dans les logs et l’intégration réessaie plus tard, sans bloquer le reste ;
+- les événements déjà ajoutés ne sont pas supprimés ni modifiés si vous changez ou retirez l’agenda cible.
+
+---
+
 ## 🔔 Exemple d’automatisation
 
 ```yaml
@@ -527,6 +551,7 @@ python3 scripts/check_translations.py
 | `config_flow.py`                       | Flux de configuration UI                        |
 | `sensor.py`                            | Création et mise à jour des capteurs            |
 | `calendar.py`                          | Calendrier des occurrences (50 ans)             |
+| `calendar_sync.py`                     | Synchro agenda (Google Agenda, agenda local…)   |
 | `binary_sensor.py`                     | Entité « Aujourd’hui (jour J) »                  |
 | `entity.py`                            | Appareil par événement                           |
 | `diagnostics.py`                       | Diagnostics (données personnelles masquées)      |

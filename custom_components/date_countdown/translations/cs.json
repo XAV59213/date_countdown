@@ -23,7 +23,13 @@
           "start_date": "Datum nástupu do práce (pro odchod do důchodu)",
           "is_penible": "Namáhavá práce (snižuje počet let potřebných pro medaili)",
           "career_type": "Typ kariéry",
-          "gender": "Pohlaví (pro shodu textů)"
+          "gender": "Pohlaví (pro shodu textů)",
+          "sync_calendar": "Cílový kalendář (synchronizace s Kalendářem Google…)",
+          "sync_days_before": "Dní předem"
+        },
+        "data_description": {
+          "sync_calendar": "Volitelné. Nejbližší výskyt této události se přidá do tohoto kalendáře (celodenní). Nabízejí se jen kalendáře, které umí vytvářet události (Kalendář Google, místní kalendář, CalDAV…).",
+          "sync_days_before": "0 = přidat nejbližší výskyt hned; N = přidat jej až od N dní předem."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Datum nástupu do práce (pro odchod do důchodu)",
           "is_penible": "Namáhavá práce (snižuje počet let potřebných pro medaili)",
           "career_type": "Typ kariéry",
-          "gender": "Pohlaví (pro shodu textů)"
+          "gender": "Pohlaví (pro shodu textů)",
+          "sync_calendar": "Cílový kalendář (synchronizace s Kalendářem Google…)",
+          "sync_days_before": "Dní předem"
+        },
+        "data_description": {
+          "sync_calendar": "Volitelné. Nejbližší výskyt této události se přidá do tohoto kalendáře (celodenní). Nabízejí se jen kalendáře, které umí vytvářet události (Kalendář Google, místní kalendář, CalDAV…).",
+          "sync_days_before": "0 = přidat nejbližší výskyt hned; N = přidat jej až od N dní předem."
         }
       },
       "notifications": {

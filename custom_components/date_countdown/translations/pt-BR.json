@@ -23,7 +23,13 @@
           "start_date": "Data de início do trabalho (para aposentadoria)",
           "is_penible": "Trabalho insalubre (reduz os anos necessários para a medalha)",
           "career_type": "Tipo de carreira",
-          "gender": "Gênero (concordância dos textos)"
+          "gender": "Gênero (concordância dos textos)",
+          "sync_calendar": "Agenda de destino (sincronização com o Google Agenda…)",
+          "sync_days_before": "Dias de antecedência"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. A próxima ocorrência deste evento é adicionada a esta agenda (dia inteiro). Somente agendas que permitem criar eventos são listadas (Google Agenda, agenda local, CalDAV…).",
+          "sync_days_before": "0 = adicionar a próxima ocorrência agora; N = adicioná-la somente a partir de N dias antes."
         }
       },
       "init": {
@@ -132,7 +138,13 @@
           "start_date": "Data de início do trabalho (para aposentadoria)",
           "is_penible": "Trabalho insalubre (reduz os anos necessários para a medalha)",
           "career_type": "Tipo de carreira",
-          "gender": "Gênero (concordância dos textos)"
+          "gender": "Gênero (concordância dos textos)",
+          "sync_calendar": "Agenda de destino (sincronização com o Google Agenda…)",
+          "sync_days_before": "Dias de antecedência"
+        },
+        "data_description": {
+          "sync_calendar": "Opcional. A próxima ocorrência deste evento é adicionada a esta agenda (dia inteiro). Somente agendas que permitem criar eventos são listadas (Google Agenda, agenda local, CalDAV…).",
+          "sync_days_before": "0 = adicionar a próxima ocorrência agora; N = adicioná-la somente a partir de N dias antes."
         }
       },
       "notifications": {
