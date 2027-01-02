@@ -144,7 +144,7 @@ def _compute(event: dict[str, Any], day: date, language: str = "fr") -> tuple[in
     """Calcule (jours restants, attributs) pour un événement à une date donnée."""
     sensor = _new_sensor(event, language)
     sensor.update_for_date(day)
-    return sensor.state, sensor.extra_state_attributes
+    return sensor.native_value, sensor._build_extra_state_attributes()
 
 
 def _names(event: dict[str, Any]) -> tuple[str, str]:

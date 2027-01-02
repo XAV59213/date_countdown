@@ -9,7 +9,7 @@ from typing import Any
 from aiohttp import web
 
 from homeassistant.components.frontend import add_extra_js_url
-from homeassistant.components.http import HomeAssistantView, StaticPathConfig
+from homeassistant.components.http import KEY_HASS, HomeAssistantView, StaticPathConfig
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_call_later
@@ -47,7 +47,7 @@ class DateCountdownCardView(HomeAssistantView):
 
     async def get(self, request):
         path = Path(__file__).parent / CARD_FILENAME
-        body = await request.app["hass"].async_add_executor_job(path.read_text, "utf-8")
+        body = await request.app[KEY_HASS].async_add_executor_job(path.read_text, "utf-8")
         return web.Response(
             text=body,
             content_type="text/javascript",
@@ -86,7 +86,7 @@ class JSModuleRegistration:
     async def _async_register_path(self) -> None:
         try:
             await self.hass.http.async_register_static_paths(
-                [StaticPathConfig(URL_BASE, Path(__file__).parent, False)]
+                [StaticPathConfig(URL_BASE, str(Path(__file__).parent), False)]
             )
         except RuntimeError:
             _LOGGER.debug("Chemin statique déjà enregistré : %s", URL_BASE)

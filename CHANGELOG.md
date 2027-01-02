@@ -1,5 +1,14 @@
 # Changelog
 
+## Non publié
+
+### Corrigé
+- Remplacement des usages dépréciés de Home Assistant : valeur, unité et attributs des capteurs via `_attr_native_value`, `_attr_native_unit_of_measurement` et `_attr_extra_state_attributes` ; `dt_util.get_default_time_zone()` ; lecture de `DeviceInfo` via `as_dict()` ; options de sélecteur typées `SelectOptionDict` ; chemin texte pour `StaticPathConfig` ; clé `KEY_HASS` pour servir la carte. Comportement inchangé.
+- Tests : `tests/test_usages_deprecies.py`.
+
+### Modifié
+- 🧱 **Version minimale de Home Assistant : 2026.12.2** (`hacs.json`, README français et anglais) au lieu de 2024.7.0, en raison de la faille de sécurité d’orjson.
+
 ## 1.2.25 — 2026-12-31
 
 ### Ajouté

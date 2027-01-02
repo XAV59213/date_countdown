@@ -114,7 +114,7 @@ class DateCountdownCalendar(CalendarEntity):
             return None
 
         today = dt_util.now().date()
-        tzinfo = dt_util.DEFAULT_TIME_ZONE
+        tzinfo = dt_util.get_default_time_zone()
 
         if self._event_type == "retirement":
             # Calculer la date de retraite estimée
@@ -227,7 +227,7 @@ class DateCountdownCalendar(CalendarEntity):
             return []
 
         events = []
-        tzinfo = dt_util.DEFAULT_TIME_ZONE
+        tzinfo = dt_util.get_default_time_zone()
         today = dt_util.now().date()
         max_years = 50
         end_year = min(start_date.year + max_years, end_date.year)
