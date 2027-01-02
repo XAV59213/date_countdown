@@ -172,13 +172,16 @@ async def _async_prepare_devices(hass: HomeAssistant, entry: ConfigEntry) -> Non
             continue
         info = event_device_info(entry.entry_id, event, models, hass.config.language)
         template = names.get(event["type"]) or "{person}"
+        # DeviceInfo est une dataclass depuis les versions récentes de Home Assistant ;
+        # le repli conserve la compatibilité avec les versions où c'est un dictionnaire.
+        fields = info if isinstance(info, dict) else info.as_dict()
         dev_reg.async_update_device(
             device.id,
             name=template.replace("{person}", person_label(event)),
-            manufacturer=info["manufacturer"],
-            model=info["model"],
-            sw_version=info["sw_version"],
-            entry_type=info["entry_type"],
+            manufacturer=fields["manufacturer"],
+            model=fields["model"],
+            sw_version=fields["sw_version"],
+            entry_type=fields["entry_type"],
         )
 
 

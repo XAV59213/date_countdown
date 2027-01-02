@@ -132,7 +132,7 @@ class DateCountdownSensor(SensorEntity):
         self._start_date = start_date
         self._is_penible = is_penible
         self._career_type = career_type
-        self._state = None
+        self._attr_native_value = None
         self._years = None
         self._wedding_type = None
         self._age_if_alive = None
@@ -154,7 +154,7 @@ class DateCountdownSensor(SensorEntity):
         self._attr_has_entity_name = True
         self._attr_translation_key = event_type
         self._attr_translation_placeholders = {"person": self._person_label()}
-        self._attr_unit_of_measurement = "days"
+        self._attr_native_unit_of_measurement = "days"
         self._attr_icon = {
             "birthday": "mdi:cake",
             "anniversary": "mdi:ring",
@@ -163,6 +163,7 @@ class DateCountdownSensor(SensorEntity):
             "special_event": "mdi:star",
             "retirement": "mdi:beach"
         }.get(event_type, "mdi:calendar")
+        self._attr_extra_state_attributes = self._build_extra_state_attributes()
         _LOGGER.debug("Initialized DateCountdownSensor: unique_id=%s, name=%s, date=%s, start_date=%s, is_penible=%s, career_type=%s",
                       self._attr_unique_id, self._person_label(), self._event_date, self._start_date, self._is_penible, self._career_type)
 
@@ -176,13 +177,7 @@ class DateCountdownSensor(SensorEntity):
         hass = getattr(self, "hass", None)
         return (hass.config.language if hass is not None else None) or self._language
 
-    @property
-    def state(self) -> Optional[int]:
-        """Return the state of the sensor (days until event)."""
-        return self._state
-
-    @property
-    def extra_state_attributes(self) -> Dict[str, Any]:
+    def _build_extra_state_attributes(self) -> Dict[str, Any]:
         """Return the state attributes."""
         attributes = {
             "event_type": self._event_type,
@@ -228,12 +223,26 @@ class DateCountdownSensor(SensorEntity):
         _LOGGER.debug("Returning attributes for sensor %s: %s", self._attr_unique_id, attributes)
         return attributes
 
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self._attr_extra_state_attributes = self._build_extra_state_attributes()
+
+    @callback
+    def _async_write_ha_state(self) -> None:
+        """Actualise les attributs dépendant de la langue avant chaque écriture."""
+        self._attr_extra_state_attributes = self._build_extra_state_attributes()
+        super()._async_write_ha_state()
+
     async def async_update(self) -> None:
         """Update the sensor."""
         self.update_for_date(dt_util.now().date())
 
     def update_for_date(self, today: date) -> None:
         """Calcule l'état et les attributs pour une date donnée (réutilisé par les notifications)."""
+        self._update_for_date(today)
+        self._attr_extra_state_attributes = self._build_extra_state_attributes()
+
+    def _update_for_date(self, today: date) -> None:
 
         if self._event_type == "retirement":
             try:
@@ -241,7 +250,7 @@ class DateCountdownSensor(SensorEntity):
                 start_date = date(year, month, day)
             except (ValueError, TypeError) as e:
                 _LOGGER.error("Failed to parse start date %s for sensor %s: %s", self._start_date, self._attr_unique_id, e)
-                self._state = None
+                self._attr_native_value = None
                 self._years = None
                 self._years_remaining = None
                 self._years_retired = None
@@ -271,17 +280,17 @@ class DateCountdownSensor(SensorEntity):
 
             # Gérer retraite passée ou future
             if retirement_date <= today:
-                self._state = 0
+                self._attr_native_value = 0
                 self._years_remaining = 0
                 self._years_retired = years_elapsed(retirement_date, today)
                 _LOGGER.debug("Sensor %s: Retirement passed, years retired=%s", self._attr_unique_id, self._years_retired)
             else:
-                self._state = (retirement_date - today).days
+                self._attr_native_value = (retirement_date - today).days
                 self._years_remaining = retirement_date.year - today.year
                 if (today.month, today.day) > (retirement_date.month, retirement_date.day):
                     self._years_remaining -= 1
                 self._years_retired = None
-                _LOGGER.debug("Sensor %s: State=%s days, Years remaining=%s", self._attr_unique_id, self._state, self._years_remaining)
+                _LOGGER.debug("Sensor %s: State=%s days, Years remaining=%s", self._attr_unique_id, self._attr_native_value, self._years_remaining)
 
             # Déterminer la médaille du travail
             medal_levels = WORK_MEDAL_PENIBLE_LEVELS if self._is_penible else WORK_MEDAL_LEVELS
@@ -299,7 +308,7 @@ class DateCountdownSensor(SensorEntity):
                 event_date = date(year, month, day)
             except (ValueError, TypeError) as e:
                 _LOGGER.error("Failed to parse event date %s for sensor %s: %s", self._event_date, self._attr_unique_id, e)
-                self._state = None
+                self._attr_native_value = None
                 self._years = None
                 self._wedding_type = None
                 self._age_if_alive = None
@@ -312,9 +321,9 @@ class DateCountdownSensor(SensorEntity):
             if next_event < today:
                 next_event = anniversary_in_year(event_date.month, event_date.day, today.year + 1)
 
-            self._state = (next_event - today).days
+            self._attr_native_value = (next_event - today).days
             self._years = next_event.year - event_date.year
-            _LOGGER.debug("Sensor %s: State=%s days, Years=%s", self._attr_unique_id, self._state, self._years)
+            _LOGGER.debug("Sensor %s: State=%s days, Years=%s", self._attr_unique_id, self._attr_native_value, self._years)
 
             if self._event_type == "anniversary" and self._years in WEDDING_ANNIVERSARIES:
                 self._wedding_type = WEDDING_ANNIVERSARIES[self._years]
@@ -443,11 +452,11 @@ class DateCountdownExtraSensor(DateCountdownEventEntity, SensorEntity):
         today = self._today or dt_util.now().date()
         key = self._key
         if key == "days_remaining":
-            return c.state
+            return c.native_value
         if key in ORIGIN_DATE_FIELDS:
             return _parse_date(self._event.get(ORIGIN_DATE_FIELDS[key]))
         if key == "next_date":
-            return today + timedelta(days=c.state) if c.state is not None else None
+            return today + timedelta(days=c.native_value) if c.native_value is not None else None
         if key == "age":
             born = self._event_date()
             return years_elapsed(born, today) if born else None

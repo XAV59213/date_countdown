@@ -21,6 +21,7 @@ from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -454,7 +455,7 @@ class DateCountdownOptionsFlow(config_entries.OptionsFlow):
         return vol.Schema({
             vol.Required("event", default=next(iter(event_options))): SelectSelector(
                 SelectSelectorConfig(
-                    options=[{"value": key, "label": label} for key, label in event_options.items()],
+                    options=[SelectOptionDict(value=key, label=label) for key, label in event_options.items()],
                     mode=SelectSelectorMode.LIST,
                 )
             ),
